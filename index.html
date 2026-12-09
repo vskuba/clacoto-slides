@@ -298,9 +298,9 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
 .venv/bin/pip install -r py_modules/requirements.txt</code></pre>
       <p>Без этого шага инструменты не найдут нужных пакетов.</p></li>
     <li><h3>Запустите установку</h3>
-      <pre><code>py_modules/bin/project_ai_setup</code></pre>
+      <pre><code>py_modules/project_/bin/project_ai_setup</code></pre>
       <p>Она создаст в проекте команду <code>bin/project_ai</code>, папку <code>src/project_ai_/</code> с заготовками и пример инструмента. Уже существующие файлы не трогает. В конце печатает список: ✅ готово, ❌ нужно исправить (с подсказкой, как), ➖ необязательно.</p>
-      <figure><div class="term" data-shot="setup-first"><p class="cmd"><b>you@dev:~/shop$</b> git submodule add https://github.com/vskuba/py_modules py_modules &amp;&amp; py_modules/bin/project_ai_setup</p>
+      <figure><div class="term" data-shot="setup-first"><p class="cmd"><b>you@dev:~/shop$</b> git submodule add https://github.com/vskuba/py_modules py_modules &amp;&amp; py_modules/project_/bin/project_ai_setup</p>
 <pre>+ bin/project_ai
 + src/project_ai_/project_ai_find.py
 + src/project_ai_/__init__.py
@@ -374,7 +374,7 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
 готово: bin/project_ai list; проверка — bin/project_ai hello_world &amp;&amp; pytest src
 </pre></div><figcaption>Первый запуск: файлы созданы, хуки Claude ещё не подключены.</figcaption></figure></li>
     <li><h3>Подключите хуки Claude Code</h3>
-      <pre><code>py_modules/bin/project_ai_setup --claude-hooks</code></pre>
+      <pre><code>py_modules/project_/bin/project_ai_setup --claude-hooks</code></pre>
       <p>Хуки запишутся в <code>.claude/settings.local.json</code> проекта (этот файл не уходит в git). Ваши настройки сохранятся, перед изменением делается копия. Чтобы включить хуки во всех проектах сразу: <code>--claude-hooks=user</code>.</p></li>
     <li><h3>Добавьте ключи, если установка о них просит</h3>
       <p>Если вы описали окружения проекта (dev, stage, prod), установка перечислит, каких ключей не хватает, например <code>SHOP_STAGE_MYSQL_PASSWORD</code>. Значения кладутся в <code>.env.local</code> — он не попадает в git. Запустите установку ещё раз: все строки должны стать ✅ или ➖.</p>
@@ -510,7 +510,7 @@ bin/project_ai orders_failed</code></pre></li>
   <h2>Частые вопросы</h2>
   <dl class="faq">
     <dt>Нужен ли реранкер?</dt>
-    <dd>Нет. Поиск работает и без него. Реранкер — отдельная модель, которая иногда точнее выбирает лучший вариант. Поставить: <code>py_modules/bin/project_ai_setup --with-rerank</code>.</dd>
+    <dd>Нет. Поиск работает и без него. Реранкер — отдельная модель, которая иногда точнее выбирает лучший вариант. Поставить: <code>py_modules/project_/bin/project_ai_setup --with-rerank</code>.</dd>
     <dt>Где хранить пароли и токены?</dt>
     <dd>Только в <code>.env.local</code> в корне проекта. Он в <code>.gitignore</code>, установка проверяет и права на файл.</dd>
     <dt>Может ли Claude случайно что-то сломать на проде?</dt>
