@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>py_modules для команды</title>
+<title>Clacoto для команды</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -108,13 +108,14 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
   .compare, .cards { grid-template-columns: minmax(0, 1fr) }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+details summary{cursor:pointer;margin:12px 0}
 </style>
 </head>
 <body>
 
 <div class="wrap">
 <nav aria-label="Разделы">
-  <div class="brand">py_modules<small>готовые инструменты для Claude Code</small></div>
+  <div class="brand">Clacoto<small>готовые инструменты для Claude Code</small></div>
   <a href="#why"><span>1</span>Зачем это</a>
   <a href="#search"><span>2</span>Поиск инструментов</a>
   <a href="#recipes"><span>3</span>Рецепты</a>
@@ -129,7 +130,7 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
 <section id="why">
   <div class="eyebrow">Зачем это</div>
   <h1>Claude не пишет заново то, что у нас уже есть</h1>
-  <p class="lead">py_modules — это библиотека готовых инструментов: запрос к базе, вход на сервер по ssh, снимок страницы, PDF-отчёт, Jira, логи. Claude находит нужный инструмент по обычной фразе и вызывает его, а не пишет свою версию с нуля.</p>
+  <p class="lead">Clacoto — это библиотека готовых инструментов: запрос к базе, вход на сервер по ssh, снимок страницы, PDF-отчёт, Jira, логи. Claude находит нужный инструмент по обычной фразе и вызывает его, а не пишет свою версию с нуля.</p>
   <div class="compare">
     <div class="bad"><h4>Без инструментов</h4>
       <ul>
@@ -137,7 +138,7 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
         <li>Каждый раз немного по-разному, с новыми ошибками.</li>
         <li>Знания «как у нас устроено» теряются после сессии.</li>
       </ul></div>
-    <div class="good"><h4>С py_modules</h4>
+    <div class="good"><h4>С Clacoto</h4>
       <ul>
         <li>Один проверенный инструмент на одно дело, с тестами.</li>
         <li>Claude находит его словами: «сделай PDF из отчёта».</li>
@@ -148,8 +149,8 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
   <p>Инструменты бывают двух видов:</p>
   <div class="tbl"><table>
     <tr><th>Где лежат</th><th>Что там</th><th>Пример</th></tr>
-    <tr><td><code>py_modules/</code></td><td>общие инструменты, подходят любому проекту</td><td>PDF из markdown, запрос в MySQL, снимок страницы</td></tr>
-    <tr><td><code>src/</code> вашего проекта</td><td>то, что знает только ваш проект</td><td>вход в ваш дашборд, ваши окружения и сервисы</td></tr>
+    <tr><td><code>.clacoto/core/</code></td><td>общие инструменты, подходят любому проекту</td><td>PDF из markdown, запрос в MySQL, снимок страницы</td></tr>
+    <tr><td><code>.clacoto/&lt;тема&gt;_/</code> вашего проекта</td><td>то, что знает только ваш проект</td><td>вход в ваш дашборд, ваши окружения и сервисы</td></tr>
   </table></div>
   <p>Поиск один на оба вида: сначала ищет в проекте, потом в общей библиотеке.</p>
 </section>
@@ -157,42 +158,42 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
 <section id="search">
   <div class="eyebrow">Поиск инструментов</div>
   <h2>Спросите обычной фразой</h2>
-  <p>Команда <code>bin/project_ai find</code> принимает описание задачи своими словами и отвечает списком подходящих инструментов: что это, где лежит и как запустить. Работает за секунду, без индексов и настройки.</p>
+  <p>Команда <code>.clacoto/bin/cct find</code> принимает описание задачи своими словами и отвечает списком подходящих инструментов: что это, где лежит и как запустить. Работает за секунду, без индексов и настройки. С плагином Claude Code (раздел 5) та же команда — <code>cct find</code> — работает из любой папки.</p>
   <div class="cc-label">Так это выглядит в сессии Claude Code</div>
   <!--cc:search--><div class="cc"><div class="cc-user">› Сделай скриншот главной страницы сайта</div>
-<div class="cc-tool"><span class="dot">●</span> Bash(bin/project_ai find &quot;скриншот главной страницы сайта&quot;)</div>
-<pre class="cc-out">  🔧 site_/site_shot.py:site_shot_capture  [CLI]  [shop/src]  (вес 16.9)  (bin/project_ai site_.site_shot) — Скриншот главной страницы сайта: отрендерить страницу проекта в PNG; вернуть путь и кадр.
-  🔧 browser_/browser_tab.py:browser_tab_read  [CLI: read]  [py_modules]  (вес 10.6) — Прочитать уже открытую вкладку: видимый текст со структурой и, по желанию, кадр.
-  🔧 browser_/browser_capture.py:browser_capture_shot  [py_modules]  (вес 8.6) — Кадр страницы или элемента строкой `data:image/jpeg;base64,…`.
+<div class="cc-tool"><span class="dot">●</span> Bash(.clacoto/bin/cct find &quot;скриншот главной страницы сайта&quot;)</div>
+<pre class="cc-out">  🔧 site_/site_shot.py:site_shot_capture  [CLI]  [shop/.clacoto]  (вес 16.8)  (.clacoto/bin/cct site_.site_shot) — Скриншот главной страницы сайта: отрендерить страницу проекта в PNG; вернуть путь и кадр.
+  🔧 browser_/browser_read.py:browser_read_page  [.clacoto/core]  (вес 12.6)  (.clacoto/bin/cct browser_.browser_read) — Видимый текст страницы (или её части) с сохранённой структурой.
+  🔧 browser_/browser_tab.py:browser_tab_read  [CLI: read]  [.clacoto/core]  (вес 10.5)  (.clacoto/bin/cct browser_.browser_tab) — Прочитать уже открытую вкладку: видимый текст со структурой и, по желанию, кадр.
   ещё 9 — `--all`</pre>
 <div class="cc-hook">⎿ PostToolUse:Bash says:</div><pre class="cc-out hook"><span class="k">Поиск:</span> «скриншот главной страницы сайта» → <span class="t">site_shot_capture</span> <span class="ok">✓</span></pre>
 <div class="cc-say"><span class="dot say">●</span> Первым нашёлся инструмент проекта site_shot — снимаю им, свой скрипт не пишу.</div>
 </div><!--/cc:search-->
   <p>Ту же команду можно запустить и самому, в терминале:</p>
-  <figure><div class="term" data-shot="find-project"><p class="cmd"><b>you@dev:~/shop$</b> bin/project_ai find "скриншот главной страницы сайта"</p>
-<pre>Корни поиска: [shop/src], [py_modules]
+  <figure><div class="term" data-shot="find-project"><p class="cmd"><b>you@dev:~/shop$</b> .clacoto/bin/cct find "скриншот главной страницы сайта"</p>
+<pre>Корни поиска: [shop/.clacoto], [.clacoto/core]
 
-  🔧 site_/site_shot.py:site_shot_capture  [CLI]  [shop/src]  (вес 16.9)  (bin/project_ai site_.site_shot) — Скриншот главной страницы сайта: отрендерить страницу проекта в PNG; вернуть путь и кадр.
-  🔧 browser_/browser_tab.py:browser_tab_read  [CLI: read]  [py_modules]  (вес 10.6) — Прочитать уже открытую вкладку: видимый текст со структурой и, по желанию, кадр.
-  🔧 browser_/browser_capture.py:browser_capture_shot  [py_modules]  (вес 8.6) — Кадр страницы или элемента строкой `data:image/jpeg;base64,…`.
+  🔧 site_/site_shot.py:site_shot_capture  [CLI]  [shop/.clacoto]  (вес 16.8)  (.clacoto/bin/cct site_.site_shot) — Скриншот главной страницы сайта: отрендерить страницу проекта в PNG; вернуть путь и кадр.
+  🔧 browser_/browser_read.py:browser_read_page  [.clacoto/core]  (вес 12.6)  (.clacoto/bin/cct browser_.browser_read) — Видимый текст страницы (или её части) с сохранённой структурой.
+  🔧 browser_/browser_tab.py:browser_tab_read  [CLI: read]  [.clacoto/core]  (вес 10.5)  (.clacoto/bin/cct browser_.browser_tab) — Прочитать уже открытую вкладку: видимый текст со структурой и, по желанию, кадр.
   ещё 9 — `--all`
+  по смыслу — `--sem`
 </pre></div><figcaption>Ответ поиска в учебном проекте-магазине. Сверху три самых подходящих инструмента, у каждого одна строка о том, что он делает. Остальные — по <code>--all</code>.</figcaption></figure>
   <p>Если задача из нескольких действий, поиск разбивает её на шаги и подбирает инструмент на каждый:</p>
-  <figure><div class="term" data-shot="find-steps"><p class="cmd"><b>you@dev:~/shop$</b> bin/project_ai tool_.tool_find_steps "снять скриншот главной страницы сайта, поставить на него стрелку, собрать сводку в pdf"</p>
+  <figure><div class="term" data-shot="find-steps"><p class="cmd"><b>you@dev:~/shop$</b> .clacoto/bin/cct tool_.tool_find_steps "снять скриншот главной страницы сайта, поставить на него стрелку, собрать сводку в pdf"</p>
 <pre>Цепочка из 3 шагов:
   ⚠ Цепочка приблизительная, не обязательна к исполнению: шаги нарезаны по словам запроса, инструмент шага — ближайшее совпадение, а не обязательно самый подходящий. Прочти докстринг и «ещё:»; не то — ищи шаг отдельно.
-  1. «снять скриншот главной страницы сайта» → browser_capture_shot  (вес 14.7)
-       ещё: site_/site_shot.py:site_shot_capture
+  1. «снять скриншот главной страницы сайта» → site_shot_capture  [CLI]  (вес 13.4)
+       запуск: .clacoto/bin/cct site_.site_shot
+       ещё: browser_/browser_capture.py:browser_capture_shot
+       ещё: browser_/browser_read.py:browser_read_page
        ещё: browser_/browser_tab.py:browser_tab_read
-       ещё: adb_/adb_.py:adb_capture
-  2. «поставить на него стрелку» → image_arrows  [CLI]  (вес 4.3)
-       ещё: code_/map/code_map_render.py:code_map_render_dir_blocks
-       ещё: project_/project_report.py:project_report_render
-       ещё: docx_/docx_paragraph.py:docx_paragraph_set
-  3. «собрать сводку в pdf» → pdf_report_build  [CLI]  (вес 19.1)
-       ещё: report_/report_pdf.py:report_pdf_render
-       ещё: docs/presentation/demo/shop/src/report_/report_pdf.py:report_pdf_render
-       ещё: pdf_/pdf_report.py:pdf_report_summary
+  2. «поставить на него стрелку» → image_arrows  [CLI]  (вес 4.2)
+       запуск: .clacoto/bin/cct image_.image_arrow
+  3. «собрать сводку в pdf» → report_pdf_render  [CLI]  (вес 10.8)
+       запуск: .clacoto/bin/cct report_.report_pdf
+       ещё: pdf_/pdf_report.py:pdf_report_build
+  по смыслу — `--sem`
 </pre></div></figure>
 </section>
 
@@ -202,8 +203,8 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
   <p>Рецепт — это сохранённая последовательность из нескольких инструментов. Например: «снять скриншот главной страницы сайта → поставить стрелку → собрать PDF». Один раз сохранили, и в следующий раз Claude получит всю цепочку целиком по похожей фразе.</p>
   <div class="cc-label">Так это выглядит в сессии Claude Code</div>
   <!--cc:recipe--><div class="cc"><div class="cc-user">› Покажи главную страницу сайта со стрелками в pdf-отчёте</div>
-<div class="cc-tool"><span class="dot">●</span> Bash(bin/project_ai find &quot;главную страницу сайта со стрелками в pdf-отчёт&quot;)</div>
-<pre class="cc-out">Корни поиска: [shop/src], [py_modules]
+<div class="cc-tool"><span class="dot">●</span> Bash(.clacoto/bin/cct find &quot;главную страницу сайта со стрелками в pdf-отчёт&quot;)</div>
+<pre class="cc-out">Корни поиска: [shop/.clacoto], [.clacoto/core]
 
 рецепты (без реранкера):
   ℞ показать-главную-страницу-сайта-с-пометками-в-отчете  (лексика) — показать главную страницу сайта с пометками в отчёте
@@ -211,26 +212,26 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
     2. поставить стрелки на кадр → <span class="t">image_</span>/image_arrow.py:image_arrows
     3. кадр и сводку — в PDF → <span class="t">report_</span>/report_pdf.py:report_pdf_render</pre>
 <div class="cc-hook">⎿ PostToolUse:Bash says:</div><pre class="cc-out hook"><span class="k">Рецепт:</span> «снять скриншот главной страницы сайта, поставить на него стрелку, собрать сводку в pdf»
-1. «снять скриншот главной страницы сайта» → <span class="t">browser_capture_shot</span> <span class="ok">✓</span>
+1. «снять скриншот главной страницы сайта» → <span class="t">site_shot_capture</span> <span class="ok">✓</span>
 2. «поставить на него стрелку» → <span class="t">image_arrows</span> <span class="ok">✓</span>
-3. «собрать сводку в pdf» → <span class="t">pdf_report_build</span> <span class="ok">✓</span>
+3. «собрать сводку в pdf» → <span class="t">report_pdf_render</span> <span class="ok">✓</span>
 📒 найден сохранённый рецепт: показать-главную-страницу-сайта-с-пометками-в-отчете</pre>
 <div class="cc-say"><span class="dot say">●</span> Есть сохранённый рецепт из трёх шагов — выполняю его по порядку.</div>
 </div><!--/cc:recipe-->
   <div class="cards">
-    <figure><div class="term" data-shot="recipes-save"><p class="cmd"><b>you@dev:~/shop$</b> bin/project_ai tool_.tool_recipe_save --task … --step «шаг=файл:функция» …</p>
-<pre>Сохранено: ~/shop/.recipe/logs_.jsonl
+    <figure><div class="term" data-shot="recipes-save"><p class="cmd"><b>you@dev:~/shop$</b> .clacoto/bin/cct tool_.recipe.tool_recipe_save --task … --step «шаг=файл:функция» …</p>
+<pre>путь шага поправлен: .clacoto/logs_/log_errors.py:log_errors_find → logs_/log_errors.py:log_errors_find
+путь шага поправлен: .clacoto/db_/db_query.py:db_query → db_/db_query.py:db_query
+путь шага поправлен: .clacoto/report_/report_pdf.py:report_pdf_render → report_/report_pdf.py:report_pdf_render
+Сохранено: ~/shop/.recipe/logs_.jsonl
   где: личная папка рецептов проекта (в git не попадают); область «logs_» — namespace первого шага; id уникален в файле области
-путь шага поправлен: src/logs_/log_errors.py:log_errors_find → logs_/log_errors.py:log_errors_find
-путь шага поправлен: src/db_/db_query.py:db_query → db_/db_query.py:db_query
-путь шага поправлен: src/report_/report_pdf.py:report_pdf_render → report_/report_pdf.py:report_pdf_render
+путь шага поправлен: .clacoto/site_/site_shot.py:site_shot_capture → site_/site_shot.py:site_shot_capture
+путь шага поправлен: .clacoto/report_/report_pdf.py:report_pdf_render → report_/report_pdf.py:report_pdf_render
 Сохранено: ~/shop/.recipe/site_.jsonl
   где: личная папка рецептов проекта (в git не попадают); область «site_» — namespace первого шага; id уникален в файле области
-путь шага поправлен: src/site_/site_shot.py:site_shot_capture → site_/site_shot.py:site_shot_capture
-путь шага поправлен: src/report_/report_pdf.py:report_pdf_render → report_/report_pdf.py:report_pdf_render
 </pre></div><figcaption><span class="num">1</span>Сохраняем цепочку шагов как рецепт.</figcaption></figure>
-    <figure><div class="term" data-shot="recipe-chain"><p class="cmd"><b>you@dev:~/shop$</b> bin/project_ai find "главную страницу сайта со стрелками в pdf-отчёт"</p>
-<pre>Корни поиска: [shop/src], [py_modules]
+    <figure><div class="term" data-shot="recipe-chain"><p class="cmd"><b>you@dev:~/shop$</b> .clacoto/bin/cct find "главную страницу сайта со стрелками в pdf-отчёт"</p>
+<pre>Корни поиска: [shop/.clacoto], [.clacoto/core]
 
 рецепты (без реранкера):
   ℞ показать-главную-страницу-сайта-с-пометками-в-отчете  (лексика) — показать главную страницу сайта с пометками в отчёте
@@ -247,10 +248,11 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
 ⚠ общий поиск не видит докстрингов модулей — местный индекс добавляет первыми:
   report_pdf           Markdown-отчёт в PDF: печать через headless Chrome с проверкой вёрстки.
 
-  🔧 site_/site_shot.py:site_shot_capture  [CLI]  [shop/src]  (вес 5.1)  (bin/project_ai site_.site_shot) — Скриншот главной страницы сайта: отрендерить страницу проекта в PNG; вернуть путь и кадр.
-  🔧 pdf_/pdf_report.py:pdf_report_build  [CLI]  [py_modules]  (вес 8.5) — Собрать PDF-отчёт из `src` (каталог с report.html/report.md/sections.json или файл); вернуть сводку.
-  🔧 project_/project_report.py:project_report_render  [CLI]  [py_modules]  (вес 5.3) — Собрать файлы отчёта: кадры (со стрелками) — в подкаталог shots/, markdown, PDF — печать `pdf_report`.
+  🔧 site_/site_shot.py:site_shot_capture  [CLI]  [shop/.clacoto]  (вес 5.0)  (.clacoto/bin/cct site_.site_shot) — Скриншот главной страницы сайта: отрендерить страницу проекта в PNG; вернуть путь и кадр.
+  🔧 pdf_/pdf_report.py:pdf_report_build  [CLI]  [.clacoto/core]  (вес 8.4)  (.clacoto/bin/cct pdf_.pdf_report) — Собрать PDF-отчёт из `src` (каталог с report.html/report.md/sections.json или файл); вернуть сводку.
+  🔧 browser_/browser_read.py:browser_read_page  [.clacoto/core]  (вес 8.4)  (.clacoto/bin/cct browser_.browser_read) — Видимый текст страницы (или её части) с сохранённой структурой.
   ещё 9 — `--all`
+  по смыслу — `--sem`
 </pre></div><figcaption><span class="num">2</span>Позже поиск по похожей фразе находит этот рецепт — сам, в терминале.</figcaption></figure>
   </div>
 </section>
@@ -267,80 +269,84 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
   </table></div>
   <div class="cc-label">Так это выглядит в сессии Claude Code</div>
   <!--cc:gate--><div class="cc"><div class="cc-user">› Добавь помощник для запроса к базе</div>
-<div class="cc-tool"><span class="dot">●</span> Write(src/db_/helper_new.py)</div>
+<div class="cc-tool"><span class="dot">●</span> Write(.clacoto/db_/helper_new.py)</div>
 <pre class="cc-out"></pre>
 <div class="cc-hook">⎿ PreToolUse:Write hook error:</div><pre class="cc-out hook">Отменено заставой «сперва поиск»: ход трогает код, а за последний час
 сессия не спрашивала поиск инструментов (правило CLAUDE.md, «поисков 0»).
 
 Спроси словами, что делаешь, — и повтори вызов:
-    bin/project_ai find &quot;…&quot;                               # поиск своего проекта
-    PYTHONPATH=py_modules python -m tool_.tool_find &quot;…&quot;     # иначе — общий слой
-    PYTHONPATH=py_modules python -m tool_.tool_find_steps &quot;шаг, потом шаг | иначе&quot;   # задача из нескольких действий
+    .clacoto/bin/cct find &quot;…&quot;                     # проект и общий слой разом
+    .clacoto/bin/cct tool_.tool_find_steps &quot;шаг, потом шаг | иначе&quot;   # задача из нескольких действий
 
 Нашлось — бери готовое (докстринг целиком); не нашлось — пиши своё, застава пропустит.
 Клапан на крайний случай: CLAUDE_GATE_FIND_FIRST_PASS=1.
 </pre>
-<div class="cc-say"><span class="dot say">●</span> Сначала поищу готовое: bin/project_ai find &quot;запрос к базе&quot;.</div>
+<div class="cc-say"><span class="dot say">●</span> Сначала поищу готовое: .clacoto/bin/cct find &quot;запрос к базе&quot;.</div>
 </div><!--/cc:gate-->
   <p>Claude хотел создать новый файл-помощник, не поискав готовое. Хук остановил запись и показал, какой командой искать.</p>
-  <p>Остановка срабатывает один раз и ничего не запрещает насовсем: если готового действительно нет, Claude пишет своё.</p>
+  <p>После поиска та же запись проходит: если готового действительно нет, Claude пишет своё.</p>
 </section>
 
 <section id="install">
   <div class="eyebrow">Установка по шагам</div>
-  <h2>Подключить к любому проекту за 5 минут</h2>
-  <p>Нужны git и Python 3.10 или новее. Все команды выполняются из корня вашего проекта.</p>
+  <h2>Подключить к любому проекту за две минуты</h2>
+  <p>Нужны git и Python 3.10 или новее; для пути с плагином — Claude Code. Все команды выполняются из корня вашего проекта.</p>
   <ol class="steps">
-    <li><h3>Добавьте библиотеку в проект</h3>
-      <pre><code>git submodule add https://github.com/vskuba/py_modules py_modules</code></pre></li>
-    <li><h3>Создайте окружение Python и поставьте зависимости</h3>
-      <pre><code>python3 -m venv .venv
-.venv/bin/pip install -r py_modules/requirements.txt</code></pre>
-      <p>Без этого шага инструменты не найдут нужных пакетов.</p></li>
-    <li><h3>Запустите установку</h3>
-      <pre><code>py_modules/project_/bin/project_ai_setup</code></pre>
-      <p>Она создаст в проекте команду <code>bin/project_ai</code>, папку <code>src/project_ai_/</code> с заготовками и пример инструмента. Уже существующие файлы не трогает. В конце печатает список: ✅ готово, ❌ нужно исправить (с подсказкой, как), ➖ необязательно.</p>
-      <figure><div class="term" data-shot="setup-first"><p class="cmd"><b>you@dev:~/shop$</b> git submodule add https://github.com/vskuba/py_modules py_modules &amp;&amp; py_modules/project_/bin/project_ai_setup</p>
-<pre>+ bin/project_ai
-+ src/project_ai_/project_ai_find.py
-+ src/project_ai_/__init__.py
-+ src/project_ai_/project_ai_env.py
-+ src/project_ai_/project_ai_services.py
-+ src/project_ai_/project_ai_doctor.py
-+ src/project_ai_/project_ai_logs.py
-+ src/project_ai_/project_ai_report.py
-+ src/project_ai_/project_ai_release.py
-= src/hello_/hello_world.py
-= src/hello_/hello_world_test.py
-= src/hello_/__init__.py
+    <li><h3>Поставьте плагин — один раз на машину, 10 секунд</h3>
+      <pre><code>/plugin marketplace add vskuba/clacoto
+/plugin install clacoto@clacoto</code></pre>
+      <p>Затем <code>/reload-plugins</code> (или заново запущенная сессия): в PATH появляется <code>cct</code>, в командах — <code>/clacoto:find</code>, <code>/clacoto:setup</code> и <code>/clacoto:tool-new</code>. После этого <code>cct find "что нужно"</code> работает из любой папки — по инструментам общего слоя.</p></li>
+    <li><h3>Подключите проект: <code>/clacoto:setup</code>, 90 секунд</h3>
+      <p>Claude подтянет библиотеку подмодулем в <code>.clacoto/core/</code>, создаст в проекте <code>.clacoto/</code> с точкой входа <code>.clacoto/bin/cct</code> и примером инструмента, заведёт <code>.venv</code> со своими зависимостями, добавит в CLAUDE.md секцию «сначала поиск». Хуки приходят с плагином, в настройки проекта они не пишутся. Уже существующие файлы не трогает. В конце печатает список: ✅ готово, ❌ нужно исправить (с подсказкой, как), ➖ необязательно.</p>
+      <p>Без Claude Code то же самое делается руками, это 2 мин 16 с:</p>
+      <pre><code>git submodule add https://github.com/vskuba/clacoto .clacoto/core
+.clacoto/core/project_/bin/cct_setup</code></pre>
+      <details><summary>Что печатает первый запуск</summary><figure><div class="term" data-shot="setup-first"><p class="cmd"><b>you@dev:~/shop$</b> git submodule add https://github.com/vskuba/clacoto .clacoto/core &amp;&amp; .clacoto/core/project_/bin/cct_setup</p>
+<pre>+ .venv нет — создаю окружение проекта и ставлю его зависимости
+  /usr/bin/python3 -m venv ~/shop/.venv
+  ~/shop/.venv/bin/python -m pip install -r ~/shop/.clacoto/core/requirements-tools.txt   # это минуты, не зависло
++ .clacoto/bin/cct
++ .clacoto/clacoto_/clacoto_find.py
++ .clacoto/clacoto_/__init__.py
++ .clacoto/clacoto_/clacoto_env.py
++ .clacoto/clacoto_/clacoto_services.py
++ .clacoto/clacoto_/clacoto_doctor.py
++ .clacoto/clacoto_/clacoto_logs.py
++ .clacoto/clacoto_/clacoto_report.py
++ .clacoto/clacoto_/clacoto_release.py
+= .clacoto/hello_/hello_world.py
+= .clacoto/hello_/hello_world_test.py
+= .clacoto/hello_/__init__.py
 = .env.example
 = conftest.py
-= .gitignore
-= CLAUDE.md
++ .clacoto/.env.example
+~ .gitignore
++ .clacoto/.gitignore
+~ CLAUDE.md
 
 — файлы
-✅ bin/project_ai — байт в байт с шаблоном слоя
-✅ интерпретатор bin/project_ai — PROJECT_AI_PYTHON → venv/bin/python
-✅ .gitignore — .env.local, .recipe/, .venv
-✅ CLAUDE.md: секция инструментов — секция на месте
+✅ .clacoto/bin/cct — байт в байт с шаблоном слоя
+✅ интерпретатор .clacoto/bin/cct — .venv проекта → ~/shop/.venv/bin/python
+✅ .gitignore — .env.local, .recipe/, .venv, __pycache__/, .claude/settings.local.json
+✅ CLAUDE.md: секция инструментов — секция на месте, текст совпадает с шаблоном слоя
 — объявления
 ✅ объявление: поисковый класс — объявлено
 ➖ объявление: хук переименований — файла нет (необязательно)
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_resolve.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_resolve.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: реестр сред — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_env.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_env.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: реестр сервисов — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_services.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_services.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: проверки доктора — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_doctor.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_doctor.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: источники логов — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_logs.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_logs.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: издатель отчётов — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_report.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_report.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: флоу релиза — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_release.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_release.py (пример в файле); не нужно — пусть остаётся примером
 — поиск
-✅ поиск словами — 5 находок по зонду «Поздороваться»; корни: ~/shop/src
+✅ поиск словами — 4 находки по зонду «Поздороваться»; корни: ~/shop/.clacoto
 — ключи
 ➖ ключи окружения — реестр сред ещё не раскомментирован — имена ключей вывести не из чего
    ↳ имена ключей — в .env.local корня проекта (в git не входит), права 0600
@@ -363,63 +369,64 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
    ↳ допишет setup --claude-hooks (в .claude/settings.local.json проекта; --claude-hooks=user — в ~/.claude/settings.json)
 ➖ хук: цель сессии (UserPromptSubmit) — не зарегистрирован (необязательно)
    ↳ допишет setup --claude-hooks (в .claude/settings.local.json проекта; --claude-hooks=user — в ~/.claude/settings.json)
+➖ хук: команда статистики инструментов (UserPromptSubmit) — не зарегистрирован (необязательно)
+   ↳ допишет setup --claude-hooks (в .claude/settings.local.json проекта; --claude-hooks=user — в ~/.claude/settings.json)
 ➖ хук: цель сессии (Stop) — не зарегистрирован (необязательно)
    ↳ допишет setup --claude-hooks (в .claude/settings.local.json проекта; --claude-hooks=user — в ~/.claude/settings.json)
 — опции
-➖ PROJECT_AI_NAME — «shop» — по имени каталога, явно не задано
-   ↳ впиши PROJECT_AI_NAME в .env, если имя каталога и имя проекта расходятся
-➖ реранкер поиска — не установлен — поиск работает и без него
-   ↳ venv/bin/python -m pip install -r ~/shop/py_modules/requirements-rerank.txt (только в venv) + llama-server --reranking, адрес — LLM_RERANK_API_URL в .env.local; или setup --with-rerank
-итог: 6 ok, 4 fail, 16 опц.
-готово: bin/project_ai list; проверка — bin/project_ai hello_world &amp;&amp; pytest src
-</pre></div><figcaption>Первый запуск: файлы созданы, хуки Claude ещё не подключены.</figcaption></figure></li>
-    <li><h3>Подключите хуки Claude Code</h3>
-      <pre><code>py_modules/project_/bin/project_ai_setup --claude-hooks</code></pre>
-      <p>Хуки запишутся в <code>.claude/settings.local.json</code> проекта (этот файл не уходит в git). Ваши настройки сохранятся, перед изменением делается копия. Чтобы включить хуки во всех проектах сразу: <code>--claude-hooks=user</code>.</p></li>
+➖ CLACOTO_NAME — «shop» — по имени каталога, явно не задано
+   ↳ впиши CLACOTO_NAME в .env, если имя каталога и имя проекта расходятся
+✅ реранкер поиска — импортируется; адрес не задан (LLM_RERANK_API_URL пуст) — поиск работает, доводка выключена
+итог: 7 ok, 4 fail, 16 опц.
+готово: .clacoto/bin/cct list; проверка — .clacoto/bin/cct hello_world &amp;&amp; pytest
+</pre></div><figcaption>Первый запуск: файлы созданы, хуки Claude ещё не подключены.</figcaption></figure></details></li>
     <li><h3>Добавьте ключи, если установка о них просит</h3>
-      <p>Если вы описали окружения проекта (dev, stage, prod), установка перечислит, каких ключей не хватает, например <code>SHOP_STAGE_MYSQL_PASSWORD</code>. Значения кладутся в <code>.env.local</code> — он не попадает в git. Запустите установку ещё раз: все строки должны стать ✅ или ➖.</p>
-      <figure><div class="term" data-shot="setup-after"><p class="cmd"><b>you@dev:~/shop$</b> # раскомментировали реестр сред, дописали .env.local — второй запуск</p>
-<pre>= bin/project_ai
-= src/project_ai_/project_ai_find.py
-= src/project_ai_/__init__.py
-= src/project_ai_/project_ai_env.py
-= src/project_ai_/project_ai_services.py
-= src/project_ai_/project_ai_doctor.py
-= src/project_ai_/project_ai_logs.py
-= src/project_ai_/project_ai_report.py
-= src/project_ai_/project_ai_release.py
-= src/hello_/hello_world.py
-= src/hello_/hello_world_test.py
-= src/hello_/__init__.py
+      <p>Если вы описали окружения проекта (dev, stage, prod), установка перечислит, каких ключей не хватает, например <code>SHOP_DEV_MYSQL_PASSWORD</code>. Значения кладутся в <code>.env.local</code> — он не попадает в git, права на файл 0600. С плагином на этом всё. Если ставили без плагина, подключите хуки:</p>
+      <pre><code>.clacoto/core/project_/bin/cct_setup --claude-hooks</code></pre>
+      <p>Запустите установку ещё раз: все строки должны стать ✅ или ➖.</p>
+      <details><summary>Что печатает повторный запуск</summary><figure><div class="term" data-shot="setup-after"><p class="cmd"><b>you@dev:~/shop$</b> # раскомментировали реестр сред, дописали .env.local — второй запуск</p>
+<pre>= .clacoto/bin/cct
+= .clacoto/clacoto_/clacoto_find.py
+= .clacoto/clacoto_/__init__.py
+= .clacoto/clacoto_/clacoto_env.py
+= .clacoto/clacoto_/clacoto_services.py
+= .clacoto/clacoto_/clacoto_doctor.py
+= .clacoto/clacoto_/clacoto_logs.py
+= .clacoto/clacoto_/clacoto_report.py
+= .clacoto/clacoto_/clacoto_release.py
+= .clacoto/hello_/hello_world.py
+= .clacoto/hello_/hello_world_test.py
+= .clacoto/hello_/__init__.py
 = .env.example
 = conftest.py
+= .clacoto/.env.example
 = .gitignore
 = CLAUDE.md
 
 — файлы
-✅ bin/project_ai — байт в байт с шаблоном слоя
-✅ интерпретатор bin/project_ai — PROJECT_AI_PYTHON → venv/bin/python
-✅ .gitignore — .env.local, .recipe/, .venv
-✅ CLAUDE.md: секция инструментов — секция на месте
+✅ .clacoto/bin/cct — байт в байт с шаблоном слоя
+✅ интерпретатор .clacoto/bin/cct — .venv проекта → ~/shop/.venv/bin/python
+✅ .gitignore — .env.local, .recipe/, .venv, __pycache__/, .claude/settings.local.json
+✅ CLAUDE.md: секция инструментов — секция на месте, текст совпадает с шаблоном слоя
 — объявления
 ✅ объявление: поисковый класс — объявлено
 ➖ объявление: хук переименований — файла нет (необязательно)
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_resolve.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_resolve.py (пример в файле); не нужно — пусть остаётся примером
 ✅ объявление: реестр сред — объявлено
 ➖ объявление: реестр сервисов — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_services.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_services.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: проверки доктора — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_doctor.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_doctor.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: источники логов — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_logs.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_logs.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: издатель отчётов — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_report.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_report.py (пример в файле); не нужно — пусть остаётся примером
 ➖ объявление: флоу релиза — всё ещё закомментированный пример
-   ↳ раскомментируй и заполни src/project_ai_/project_ai_release.py (пример в файле); не нужно — пусть остаётся примером
+   ↳ раскомментируй и заполни .clacoto/clacoto_/clacoto_release.py (пример в файле); не нужно — пусть остаётся примером
 — поиск
-✅ поиск словами — 5 находок по зонду «Поздороваться»; корни: ~/shop/src
+✅ поиск словами — 4 находки по зонду «Поздороваться»; корни: ~/shop/.clacoto
 — ключи
-✅ ключи окружения — все 2 имён заданы (права .env.local 0o664 — сузи: chmod 0600 .env.local)
+✅ ключи окружения — все 2 имён заданы
 — claude code
 ✅ хук: застава «сначала поиск» (PreToolUse Write|Edit|MultiEdit|NotebookEdit) — в проектном локальном settings.json
 ✅ хук: застава «есть ли готовое» (PreToolUse Write|Edit|MultiEdit|NotebookEdit) — в проектном локальном settings.json
@@ -430,40 +437,43 @@ th { color: var(--muted); font-weight: 500; font-size: 13px }
 ✅ хук: застава code-review (PostToolUse Write|Edit|MultiEdit) — в проектном локальном settings.json
 ✅ хук: имя сессии (UserPromptSubmit) — в проектном локальном settings.json
 ✅ хук: цель сессии (UserPromptSubmit) — в проектном локальном settings.json
+✅ хук: команда статистики инструментов (UserPromptSubmit) — в проектном локальном settings.json
 ✅ хук: цель сессии (Stop) — в проектном локальном settings.json
 — опции
-➖ PROJECT_AI_NAME — «shop» — по имени каталога, явно не задано
-   ↳ впиши PROJECT_AI_NAME в .env, если имя каталога и имя проекта расходятся
-➖ реранкер поиска — не установлен — поиск работает и без него
-   ↳ venv/bin/python -m pip install -r ~/shop/py_modules/requirements-rerank.txt (только в venv) + llama-server --reranking, адрес — LLM_RERANK_API_URL в .env.local; или setup --with-rerank
-итог: 18 ok, 0 fail, 8 опц.
-готово: bin/project_ai list; проверка — bin/project_ai hello_world &amp;&amp; pytest src
-</pre></div><figcaption>Повторный запуск: всё готово.</figcaption></figure></li>
+➖ CLACOTO_NAME — «shop» — по имени каталога, явно не задано
+   ↳ впиши CLACOTO_NAME в .env, если имя каталога и имя проекта расходятся
+✅ реранкер поиска — импортируется; адрес не задан (LLM_RERANK_API_URL пуст) — поиск работает, доводка выключена
+итог: 20 ok, 0 fail, 7 опц.
+  права без спроса — только чтение: Bash(.clacoto/bin/cct find:*), Bash(.clacoto/bin/cct list:*)
+готово: .clacoto/bin/cct list; проверка — .clacoto/bin/cct hello_world &amp;&amp; pytest
+</pre></div><figcaption>Повторный запуск: всё готово, хуки подключены.</figcaption></figure></details></li>
     <li><h3>Пользуйтесь</h3>
-      <pre><code>bin/project_ai find "что нужно сделать"   # найти инструмент
-bin/project_ai list                        # все инструменты проекта
-bin/project_ai hello_world                 # запустить инструмент по имени
-bin/project_ai usage                       # что и как часто запускали</code></pre>
+      <pre><code>.clacoto/bin/cct find "что нужно сделать"   # найти инструмент
+cct find "то же — из любой папки"           # с поставленным плагином
+.clacoto/bin/cct list                        # все инструменты проекта
+.clacoto/bin/cct hello_world                 # запустить инструмент по имени
+.clacoto/bin/cct usage                       # что и как часто запускали</code></pre>
       <p>В Claude Code ничего вызывать не нужно: Claude сам ищет через эти команды, а хуки ему напоминают.</p></li>
   </ol>
+  <div class="note">По умолчанию заставы и подсказки действуют только в проектах, подключённых к Clacoto: в других папках хуки плагина молчат, там остаётся только короткая подсказка в начале сессии. Если в проекте хуки уже прописаны через submodule, плагин не добавляет вторую копию.</div>
 </section>
 
 <section id="own">
   <div class="eyebrow">Свой инструмент</div>
   <h2>Добавить инструмент своего проекта</h2>
   <ol class="steps">
-    <li><h3>Сначала поищите</h3><pre><code>bin/project_ai find "то, что хотите написать"</code></pre><p>Возможно, это уже есть.</p></li>
-    <li><h3>Создайте файл</h3><p>Одна тема — одна папка: <code>src/orders_/orders_failed.py</code>. Имя файла начинается с имени папки.</p></li>
+    <li><h3>Сначала поищите</h3><pre><code>.clacoto/bin/cct find "то, что хотите написать"</code></pre><p>Возможно, это уже есть.</p></li>
+    <li><h3>Создайте файл</h3><p>Одна тема — одна папка: <code>.clacoto/orders_/orders_failed.py</code>. Имя файла начинается с имени папки.</p></li>
     <li><h3>Первая строка описания — так, как спросил бы человек</h3>
       <pre><code>"""Сколько заказов не прошли оплату за день.
 
 Ищут словами: упавшие заказы; failed за сегодня.
 """</code></pre><p>По этим словам поиск и будет находить инструмент.</p></li>
     <li><h3>Используйте готовое из библиотеки</h3><pre><code>from project_.project_db import project_db_query</code></pre></li>
-    <li><h3>Проверьте</h3><pre><code>bin/project_ai find "упавшие заказы"
-bin/project_ai orders_failed</code></pre></li>
+    <li><h3>Проверьте</h3><pre><code>.clacoto/bin/cct find "упавшие заказы"
+.clacoto/bin/cct orders_failed</code></pre></li>
   </ol>
-  <p>Подробное описание устройства — в <code>py_modules/docs/project_tools.md</code>.</p>
+  <p>Подробное описание устройства — в <code>.clacoto/core/docs/project_tools.md</code>.</p>
 </section>
 
 <section id="measure">
@@ -485,15 +495,15 @@ bin/project_ai orders_failed</code></pre></li>
   <h2>Частые вопросы</h2>
   <dl class="faq">
     <dt>Нужен ли реранкер?</dt>
-    <dd>Нет. Поиск работает и без него. Реранкер — отдельная модель, которая иногда точнее выбирает лучший вариант. Поставить: <code>py_modules/project_/bin/project_ai_setup --with-rerank</code>.</dd>
+    <dd>Нет. Поиск работает и без него. Реранкер — отдельная модель, которая иногда точнее выбирает лучший вариант. Поставить: <code>.clacoto/core/project_/bin/cct_setup --with-rerank</code>.</dd>
     <dt>Где хранить пароли и токены?</dt>
     <dd>Только в <code>.env.local</code> в корне проекта. Он в <code>.gitignore</code>, установка проверяет и права на файл.</dd>
     <dt>Может ли Claude случайно что-то сломать на проде?</dt>
     <dd>Запрос к базе через инструменты на проде по умолчанию только читает: запись отклоняется. Выкладка на прод требует явного флага <code>--yes-prod</code>.</dd>
     <dt>Что, если инструмент не нашёлся?</dt>
-    <dd>Claude пишет своё. Если вещь пригодится другим проектам, её стоит добавить в py_modules; если только вашему — в <code>src/</code> проекта.</dd>
+    <dd>Claude пишет своё. Если вещь пригодится другим проектам, её стоит добавить в Clacoto; если только вашему — в <code>.clacoto/&lt;тема&gt;_/</code> проекта.</dd>
     <dt>Как обновить библиотеку?</dt>
-    <dd><code>git -C py_modules pull origin master</code>, затем закоммитьте новую версию подмодуля в проекте.</dd>
+    <dd><code>git -C .clacoto/core pull origin master</code>, затем закоммитьте новую версию подмодуля в проекте. Плагин обновляется самими командами Claude Code (<code>/plugin</code>).</dd>
   </dl>
 </section>
 </main>
